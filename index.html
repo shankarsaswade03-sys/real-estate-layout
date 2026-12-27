@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>लाईव्ह प्लॉट लेआउट</title>
+  <style>
+    body { font-family: sans-serif; background: #f4f6f9; text-align: center; padding: 20px; }
+    h1 { color: #1e293b; }
+    .legend { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; max-width: 900px; margin: auto; }
+    .plot-card { padding: 20px; border-radius: 10px; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); cursor: pointer; }
+    .plot-card h2 { margin: 0 0 10px; font-size: 22px; }
+    .plot-card p { margin: 4px 0; font-size: 15px; }
+    .Available { background-color: #16a34a; }
+    .Booked { background-color: #dc2626; }
+    .Discussion { background-color: #eab308; color: #111; }
+    .Sold { background-color: #64748b; }
+    #loading { font-size: 18px; color: #555; }
+  </style>
+</head>
+<body>
+
+  <h1>लाईव्ह प्लॉट लेआउट</h1>
+  <div class="legend">
+    <span><span class="dot" style="background:#16a34a;"></span>Available</span>
+    <span><span class="dot" style="background:#dc2626;"></span>Booked</span>
+    <span><span class="dot" style="background:#eab308;"></span>Discussion Ongoing</span>
+    <span><span class="dot" style="background:#64748b;"></span>Sold</span>
+  </div>
+
+  <p id="loading">माहिती लोड होत आहे...</p>
+  <div class="grid" id="plotGrid"></div>
+
+  <script>
+    const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnZGDtrFH5B6zbH7Qzpq36tMDv4MUrlJj9wxgBDRpyiuuHR00Ft-9tbZtCBumPySEaWzrKX1jjbeM_/pub?output=csv";
+
+    async function loadPlots() {
+      try {
+        const res = await fetch(csvUrl + "&t=" + new Date().getTime());
+        const text = await res.text();
+        const rows = text.trim().split("\n").slice(1);
+        const grid = document.getElementById("plotGrid");
+        grid.innerHTML = "";
+        document.getElementById("loading").style.display = "none";
+
+        rows.forEach(row => {
+          const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, "").trim());
+          if (cols.length < 4) return;
+          const [plotNo, size, price, status] = cols;
+          let cls = "Available";
+          if (status.toLowerCase().includes("booked")) cls = "Booked";
+          else if (status.toLowerCase().includes("discussion")) cls = "Discussion";
+          else if (status.toLowerCase().includes("sold")) cls = "Sold";
+
+          const card = document.createElement("div");
+          card.className = `plot-card ${cls}`;
+          card.innerHTML = `<h2>${plotNo}</h2><p>आकार: ${size}</p><p>किंमत: ₹${price}</p><p><b>${status}</b></p>`;
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        document.getElementById("loading").innerText = "डेटा लोड करताना त्रुटी आली.";
+      }
+    }
+    loadPlots();
+  </script>
+</body>
+</html>
