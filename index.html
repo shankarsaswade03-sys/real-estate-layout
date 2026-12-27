@@ -14,7 +14,6 @@
       --booked: #dc2626;
       --hold: #d97706;
       --accent: #38bdf8;
-      --gold: #f59e0b;
       --border: #334155;
     }
     * { box-sizing: border-box; }
@@ -26,43 +25,10 @@
       padding: 20px;
     }
     .container { max-width: 1180px; margin: 0 auto; }
-    .brand-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .logo-wrap {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      margin-bottom: 10px;
-    }
-    .brand-title {
-      text-align: center;
-      margin: 0 0 4px;
-      font-size: 1.7rem;
-      letter-spacing: 0.3px;
-    }
-    .layout-subtitle {
-      text-align: center;
-      color: var(--accent);
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-    .sub {
-      text-align: center;
-      color: var(--muted);
-      margin: 0;
-      font-size: 0.95rem;
-    }
+    .brand-header { text-align: center; margin-bottom: 18px; }
+    .brand-title { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: 0.3px; }
+    .layout-subtitle { color: var(--accent); margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; }
+    .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -87,24 +53,10 @@
       padding: 9px 12px;
       font-size: 0.92rem;
     }
-    select, input, textarea {
-      background: var(--card);
-      color: var(--text);
-      width: 100%;
-    }
+    select, input, textarea { background: var(--card); color: var(--text); width: 100%; }
     .controls select, .controls button { width: auto; }
-    button {
-      background: var(--accent);
-      color: #06202a;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-    }
-    button.secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    button { background: var(--accent); color: #06202a; font-weight: 700; cursor: pointer; border: none; }
+    button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .notice {
       background: #172554;
       border: 1px solid #1d4ed8;
@@ -117,7 +69,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
       gap: 10px;
     }
     .plot {
@@ -131,7 +83,7 @@
     }
     .plot:hover { transform: translateY(-2px); border-color: var(--accent); }
     .plot.available { border-left: 5px solid var(--available); }
-    .plot.booked { border-left: 5px solid var(--booked); opacity: 0.85; }
+    .plot.booked { border-left: 5px solid var(--booked); opacity: 0.88; }
     .plot.hold { border-left: 5px solid var(--hold); }
     .plot-no { font-weight: 700; font-size: 1rem; }
     .plot-meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
@@ -160,18 +112,8 @@
     }
     .modal h2 { margin: 0 0 6px; font-size: 1.25rem; }
     .status-line { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
-    .plot-summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .summary-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
+    .plot-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .summary-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
     .summary-label { font-size: 0.78rem; color: var(--muted); }
     .summary-value { font-size: 1rem; font-weight: 700; color: var(--accent); margin-top: 3px; }
     .field { margin-bottom: 12px; }
@@ -183,13 +125,6 @@
 <body>
   <div class="container">
     <div class="brand-header">
-      <div class="logo-wrap" aria-hidden="true">
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 10L52 24V52H12V24L32 10Z" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M24 52V35H40V52" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
-          <text x="32" y="29" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="system-ui, sans-serif">SSS</text>
-        </svg>
-      </div>
       <h1 class="brand-title">Shri Swami Samarth Developers</h1>
       <div class="layout-subtitle">प्लॉट लेआउट SHIKRAPUR</div>
       <p class="sub">प्लॉटवर क्लिक करून तपशील पहा किंवा बुकिंग फॉर्म भरा. ग्राहकाची खाजगी माहिती फक्त मालकाच्या Sheets मध्ये सेव्ह होते.</p>
@@ -200,15 +135,15 @@
     <div class="toolbar">
       <div class="legend">
         <span><i class="dot" style="background:var(--available)"></i>उपलब्ध</span>
-        <span><i class="dot" style="background:var(--hold)"></i>राखीव / होल्ड</span>
-        <span><i class="dot" style="background:var(--booked)"></i>बुक झालेला</span>
+        <span><i class="dot" style="background:var(--hold)"></i>राखीव / चर्चा सुरू</span>
+        <span><i class="dot" style="background:var(--booked)"></i>बुक / विक्री</span>
       </div>
       <div class="controls">
         <select id="filterStatus" aria-label="स्टेटस फिल्टर">
           <option value="ALL">सर्व प्लॉट्स</option>
           <option value="AVAILABLE">उपलब्ध</option>
-          <option value="HOLD">राखीव / होल्ड</option>
-          <option value="BOOKED">बुक झालेला</option>
+          <option value="HOLD">राखीव / चर्चा सुरू</option>
+          <option value="BOOKED">बुक / विक्री</option>
         </select>
         <button type="button" class="secondary" id="refreshBtn">रिफ्रेश करा</button>
       </div>
@@ -262,8 +197,8 @@
   </div>
 
   <script>
-    // १. Sheet1 ची Publish to web (CSV) लिंक येथे टाका:
-    const SHEET_CSV_URL = "PASTE_YOUR_SHEET1_CSV_URL_HERE";
+    // १. Sheet1 ची Publish to web (CSV) लिंक:
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnZGDtrFH5B6zbH7Qzpq36tMDv4MUrlJj9wxgBDRpyiuuHR00Ft-9tbZtCBumPySEaWzrKX1jjbeM_/pub?gid=0&single=true&output=csv";
 
     // २. Apps Script Web App URL (/exec):
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGhqA2-sAt4hxlTIoOrhkrfX3bql9n8tEJ9-e-wWY1fqMc4ETlENmvKtDVttb7wamQ/exec";
@@ -278,14 +213,16 @@
 
     function normalizeStatus(raw) {
       const s = String(raw || "").trim().toUpperCase();
-      if (s.includes("BOOK") || s.includes("बुक")) return "BOOKED";
-      if (s.includes("HOLD") || s.includes("राखीव")) return "HOLD";
+      if (s.includes("BOOK") || s.includes("SOLD") || s.includes("बुक") || s.includes("विक्री")) return "BOOKED";
+      if (s.includes("HOLD") || s.includes("DISCUSSION") || s.includes("राखीव") || s.includes("चर्चा")) return "HOLD";
       return "AVAILABLE";
     }
 
-    function statusLabelMr(status) {
-      if (status === "BOOKED") return "बुक झालेला";
-      if (status === "HOLD") return "राखीव";
+    function statusLabelMr(rawStatus, normStatus) {
+      const raw = String(rawStatus || "").trim();
+      if (raw) return raw;
+      if (normStatus === "BOOKED") return "बुक झालेला";
+      if (normStatus === "HOLD") return "राखीव";
       return "उपलब्ध";
     }
 
@@ -324,11 +261,13 @@
       for (let i = 1; i < lines.length; i++) {
         const cols = splitCSVLine(lines[i]);
         const plotNo = cols[idxPlot >= 0 ? idxPlot : 0] || String(i);
+        const rawStatus = idxStatus >= 0 ? cols[idxStatus] || "" : "";
         rows.push({
           plotNo,
           size: idxSize >= 0 ? cols[idxSize] || "" : "",
           price: idxPrice >= 0 ? cols[idxPrice] || "" : "",
-          status: normalizeStatus(idxStatus >= 0 ? cols[idxStatus] : "")
+          rawStatus,
+          status: normalizeStatus(rawStatus)
         });
       }
       return rows;
@@ -339,6 +278,7 @@
         plotNo: String(i + 1),
         size: "",
         price: "",
+        rawStatus: "Available",
         status: "AVAILABLE"
       }));
     }
@@ -353,7 +293,7 @@
         !SHEET_CSV_URL.includes("PASTE_YOUR_SHEET1_CSV_URL_HERE");
 
       if (!validUrl) {
-        showNotice("सध्या १ ते १०० डिफॉल्ट लेआउट दिसत आहे. लाईव्ह मेजरमेंट व किमतीसाठी SHEET_CSV_URL मध्ये Sheet1 ची CSV लिंक टाका.");
+        showNotice("SHEET_CSV_URL मध्ये Sheet1 ची CSV लिंक टाकलेली नाही; त्यामुळे शीटमधील बदल दिसणार नाहीत.");
         return;
       }
 
@@ -363,7 +303,7 @@
         const csv = await res.text();
         const parsed = parseCSV(csv);
         if (!parsed.length) {
-          showNotice("CSV मधून डेटा वाचता आला नाही; डिफॉल्ट १ ते १०० प्लॉट्स दाखवले आहेत.");
+          showNotice("CSV मधून डेटा वाचता आला नाही; Sheet1 पब्लिश केलेली आहे का ते तपासा.");
           return;
         }
         plots = parsed;
@@ -371,7 +311,7 @@
         renderGrid();
       } catch (err) {
         console.error(err);
-        showNotice("Sheet1 CSV लोड झाले नाही; डिफॉल्ट १ ते १०० प्लॉट्स दाखवले आहेत.");
+        showNotice("Sheet1 CSV लोड झाले नाही; लिंक तपासा.");
       }
     }
 
@@ -385,9 +325,9 @@
         const div = document.createElement("div");
         div.className = `plot ${p.status.toLowerCase()}`;
         div.innerHTML = `
-          <div class="plot-no">प्लॉट ${p.plotNo}</div>
+          <div class="plot-no">${p.plotNo}</div>
           <div class="plot-meta">${[p.size, p.price].filter(Boolean).join(" • ") || "तपशील शीटमधून"}</div>
-          <div class="plot-status">${statusLabelMr(p.status)}</div>
+          <div class="plot-status">${statusLabelMr(p.rawStatus, p.status)}</div>
         `;
         div.addEventListener("click", () => openModal(p));
         grid.appendChild(div);
@@ -396,8 +336,8 @@
 
     function openModal(plot) {
       document.getElementById("plotNoInput").value = plot.plotNo;
-      document.getElementById("modalTitle").textContent = `प्लॉट क्र. ${plot.plotNo}`;
-      document.getElementById("modalStatus").textContent = `स्थिती: ${statusLabelMr(plot.status)}`;
+      document.getElementById("modalTitle").textContent = `प्लॉट ${plot.plotNo}`;
+      document.getElementById("modalStatus").textContent = `स्थिती: ${statusLabelMr(plot.rawStatus, plot.status)}`;
       document.getElementById("modalMeasurement").textContent = plot.size || "शीटमध्ये नोंद नाही";
       document.getElementById("modalPrice").textContent = plot.price || "शीटमध्ये नोंद नाही";
       document.getElementById("formMsg").textContent = "";
@@ -406,7 +346,7 @@
 
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = plot.status === "BOOKED";
-      submitBtn.textContent = plot.status === "BOOKED" ? "हा प्लॉट बुक झाला आहे" : "बुकिंग पाठवा";
+      submitBtn.textContent = plot.status === "BOOKED" ? "हा प्लॉट बुक / विक्री झाला आहे" : "बुकिंग पाठवा";
 
       document.getElementById("modalBackdrop").classList.add("open");
     }
