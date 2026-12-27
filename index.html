@@ -19,7 +19,7 @@
       --accent: #38bdf8;
       --border: #334155;
     }
-- { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
@@ -79,7 +79,7 @@
       margin-right: 6px;
       vertical-align: middle;
     }
-    .controls { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .controls { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     select, input, textarea, button {
       font-family: inherit;
       border-radius: 8px;
@@ -91,6 +91,22 @@
     .controls select, .controls button { width: auto; }
     button { background: var(--accent); color: #06202a; font-weight: 700; cursor: pointer; border: none; }
     button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .location-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.12s ease;
+    }
+    .location-btn:hover { border-color: var(--accent); }
     .notice {
       background: #172554;
       border: 1px solid #1d4ed8;
@@ -176,6 +192,7 @@
         <span><i class="dot" style="background:var(--booked)"></i>बुक / विक्री</span>
       </div>
       <div class="controls">
+        <a href="https://maps.app.goo.gl/CsBjxE3ALnM86uE1A" target="_blank" rel="noopener noreferrer" class="location-btn">📍 लोकेशन</a>
         <select id="filterStatus" aria-label="स्टेटस फिल्टर">
           <option value="ALL">सर्व प्लॉट्स</option>
           <option value="AVAILABLE">उपलब्ध</option>
