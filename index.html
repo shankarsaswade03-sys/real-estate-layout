@@ -25,7 +25,7 @@
       padding: 20px;
     }
     .container { max-width: 1180px; margin: 0 auto; }
-    
+
     .brand-header {
       text-align: center;
       margin-bottom: 22px;
@@ -64,7 +64,7 @@
       display: inline-block;
       text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
     }
-    
+
     .layout-subtitle { color: var(--accent); margin: 6px 0 8px; font-size: 1.15rem; font-weight: 700; }
     .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
     .toolbar {
@@ -130,4 +130,316 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .status-line { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+    .plot-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .summary-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .summary-label { font-size: 0.78rem; color: var(--muted); }
+    .summary-value { font-size: 1rem; font-weight: 700; color: var(--accent); margin-top: 3px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 4px; }
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+    .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-header">
+      <h1 class="brand-title">
+        <span class="brand-main">Shri Swami Samarth</span>
+        <span class="brand-sub">Developers</span>
+      </h1>
+      <div class="layout-subtitle">प्लॉट लेआउट SHIKRAPUR</div>
+      <p class="sub">प्लॉटवर क्लिक करून तपशील पहा किंवा बुकिंग फॉर्म भरा. ग्राहकाची खाजगी माहिती फक्त मालकाच्या Sheets मध्ये सेव्ह होते.</p>
+    </div>
+
+    <div id="noticeBox" class="notice"></div>
+
+    <div class="toolbar">
+      <div class="legend">
+        <span><i class="dot" style="background:var(--available)"></i>उपलब्ध</span>
+        <span><i class="dot" style="background:var(--hold)"></i>राखीव / चर्चा सुरू</span>
+        <span><i class="dot" style="background:var(--booked)"></i>बुक / विक्री</span>
+      </div>
+      <div class="controls">
+        <select id="filterStatus" aria-label="स्टेटस फिल्टर">
+          <option value="ALL">सर्व प्लॉट्स</option>
+          <option value="AVAILABLE">उपलब्ध</option>
+          <option value="HOLD">राखीव / चर्चा सुरू</option>
+          <option value="BOOKED">बुक / विक्री</option>
+        </select>
+        <button type="button" class="secondary" id="refreshBtn">रिफ्रेश करा</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <div id="modalBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="modalTitle">प्लॉट बुकिंग</h2>
+      <p id="modalStatus" class="status-line"></p>
+
+      <div class="plot-summary">
+        <div class="summary-box">
+          <div class="summary-label">मेजरमेंट / साइज</div>
+          <div id="modalMeasurement" class="summary-value">-</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">किंमत</div>
+          <div id="modalPrice" class="summary-value">-</div>
+        </div>
+      </div>
+
+      <form id="bookingForm">
+        <input type="hidden" id="plotNoInput" />
+        <div class="field">
+          <label for="nameInput">ग्राहकाचे पूर्ण नाव *</label>
+          <input id="nameInput" name="name" type="text" required placeholder="उदा. रमेश देशमुख" />
+        </div>
+        <div class="field">
+          <label for="phoneInput">मोबाईल नंबर *</label>
+          <input id="phoneInput" name="phone" type="tel" required placeholder="१० अंकी मोबाईल नंबर" />
+        </div>
+        <div class="field">
+          <label for="addressInput">पत्ता *</label>
+          <input id="addressInput" name="address" type="text" required placeholder="गाव / शहर / जिल्हा" />
+        </div>
+        <div class="field">
+          <label for="notesInput">नोंदी (ऐच्छिक)</label>
+          <textarea id="notesInput" name="notes" rows="2" placeholder="काही विशेष सूचना असल्यास"></textarea>
+        </div>
+
+        <div id="formMsg" class="msg"></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="closeModalBtn">बंद करा</button>
+          <button type="submit" id="submitBtn">बुकिंग पाठवा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // १. Sheet1 ची Publish to web (CSV) लिंक:
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnZGDtrFH5B6zbH7Qzpq36tMDv4MUrlJj9wxgBDRpyiuuHR00Ft-9tbZtCBumPySEaWzrKX1jjbeM_/pub?gid=0&single=true&output=csv";
+
+    // २. Apps Script Web App URL (/exec):
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGhqA2-sAt4hxlTIoOrhkrfX3bql9n8tEJ9-e-wWY1fqMc4ETlENmvKtDVttb7wamQ/exec";
+
+    let plots = [];
+
+    function showNotice(text) {
+      const box = document.getElementById("noticeBox");
+      box.textContent = text;
+      box.style.display = "block";
+    }
+
+    function normalizeStatus(raw) {
+      const s = String(raw || "").trim().toUpperCase();
+      if (s.includes("BOOK") || s.includes("SOLD") || s.includes("बुक") || s.includes("विक्री")) return "BOOKED";
+      if (s.includes("HOLD") || s.includes("DISCUSSION") || s.includes("राखीव") || s.includes("चर्चा")) return "HOLD";
+      return "AVAILABLE";
+    }
+
+    function statusLabelMr(rawStatus, normStatus) {
+      const raw = String(rawStatus || "").trim();
+      if (raw) return raw;
+      if (normStatus === "BOOKED") return "बुक झालेला";
+      if (normStatus === "HOLD") return "राखीव";
+      return "उपलब्ध";
+    }
+
+    function splitCSVLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseCSV(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "").trim();
+      if (!clean || clean.toLowerCase().includes("<!doctype html")) return [];
+      const lines = clean.split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+
+      const headers = splitCSVLine(lines[0]).map(h => h.toLowerCase());
+      const idxPlot = headers.findIndex(h => h.includes("plot") || h.includes("प्लॉट") || h.includes("no"));
+      const idxSize = headers.findIndex(h => h.includes("size") || h.includes("area") || h.includes("साइज") || h.includes("measure"));
+      const idxPrice = headers.findIndex(h => h.includes("price") || h.includes("rate") || h.includes("किंमत"));
+      const idxStatus = headers.findIndex(h => h.includes("status") || h.includes("स्थिती"));
+
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitCSVLine(lines[i]);
+        const plotNo = cols[idxPlot >= 0 ? idxPlot : 0] || String(i);
+        const rawStatus = idxStatus >= 0 ? cols[idxStatus] || "" : "";
+        rows.push({
+          plotNo,
+          size: idxSize >= 0 ? cols[idxSize] || "" : "",
+          price: idxPrice >= 0 ? cols[idxPrice] || "" : "",
+          rawStatus,
+          status: normalizeStatus(rawStatus)
+        });
+      }
+      return rows;
+    }
+
+    function fallbackPlots() {
+      return Array.from({ length: 100 }, (_, i) => ({
+        plotNo: String(i + 1),
+        size: "",
+        price: "",
+        rawStatus: "Available",
+        status: "AVAILABLE"
+      }));
+    }
+
+    async function loadPlots() {
+      plots = fallbackPlots();
+      renderGrid();
+
+      const validUrl =
+        typeof SHEET_CSV_URL === "string" &&
+        SHEET_CSV_URL.startsWith("http") &&
+        !SHEET_CSV_URL.includes("PASTE_YOUR_SHEET1_CSV_URL_HERE");
+
+      if (!validUrl) {
+        showNotice("SHEET_CSV_URL मध्ये Sheet1 ची CSV लिंक टाकलेली नाही; त्यामुळे शीटमधील बदल दिसणार नाहीत.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${SHEET_CSV_URL}${SHEET_CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csv = await res.text();
+        const parsed = parseCSV(csv);
+        if (!parsed.length) {
+          showNotice("CSV मधून डेटा वाचता आला नाही; Sheet1 पब्लिश केलेली आहे का ते तपासा.");
+          return;
+        }
+        plots = parsed;
+        document.getElementById("noticeBox").style.display = "none";
+        renderGrid();
+      } catch (err) {
+        console.error(err);
+        showNotice("Sheet1 CSV लोड झाले नाही; लिंक तपासा.");
+      }
+    }
+
+    function renderGrid() {
+      const filter = document.getElementById("filterStatus").value;
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      const filtered = plots.filter(p => filter === "ALL" || p.status === filter);
+      filtered.forEach(p => {
+        const div = document.createElement("div");
+        div.className = `plot ${p.status.toLowerCase()}`;
+        div.innerHTML = `
+          <div class="plot-no">${p.plotNo}</div>
+          <div class="plot-meta">${[p.size, p.price].filter(Boolean).join(" • ") || "तपशील शीटमधून"}</div>
+          <div class="plot-status">${statusLabelMr(p.rawStatus, p.status)}</div>
+        `;
+        div.addEventListener("click", () => openModal(p));
+        grid.appendChild(div);
+      });
+    }
+
+    function openModal(plot) {
+      document.getElementById("plotNoInput").value = plot.plotNo;
+      document.getElementById("modalTitle").textContent = `प्लॉट ${plot.plotNo}`;
+      document.getElementById("modalStatus").textContent = `स्थिती: ${statusLabelMr(plot.rawStatus, plot.status)}`;
+      document.getElementById("modalMeasurement").textContent = plot.size || "शीटमध्ये नोंद नाही";
+      document.getElementById("modalPrice").textContent = plot.price || "शीटमध्ये नोंद नाही";
+      document.getElementById("formMsg").textContent = "";
+      document.getElementById("bookingForm").reset();
+      document.getElementById("plotNoInput").value = plot.plotNo;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = plot.status === "BOOKED";
+      submitBtn.textContent = plot.status === "BOOKED" ? "हा प्लॉट बुक / विक्री झाला आहे" : "बुकिंग पाठवा";
+
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("filterStatus").addEventListener("change", renderGrid);
+    document.getElementById("refreshBtn").addEventListener("click", loadPlots);
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitBtn");
+      const msg = document.getElementById("formMsg");
+      submitBtn.disabled = true;
+      msg.textContent = "बुकिंग पाठवले जात आहे...";
+
+      const payload = {
+        plot_no: document.getElementById("plotNoInput").value,
+        name: document.getElementById("nameInput").value.trim(),
+        phone: document.getElementById("phoneInput").value.trim(),
+        address: document.getElementById("addressInput").value.trim(),
+        notes: document.getElementById("notesInput").value.trim()
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        msg.style.color = "#4ade80";
+        msg.textContent = "बुकिंग नोंदवले गेले आहे! मालक लवकरच संपर्क करतील.";
+        setTimeout(() => {
+          closeModal();
+          loadPlots();
+        }, 1200);
+      } catch (err) {
+        console.error(err);
+        msg.style.color = "#f87171";
+        msg.textContent = "त्रुटी आली. कृपया पुन्हा प्रयत्न करा.";
+        submitBtn.disabled = false;
+      }
+    });
+
+    loadPlots();
+  </script>
+</body>
+</html>
