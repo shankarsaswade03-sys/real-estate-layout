@@ -32,32 +32,46 @@
     .brand-header {
       text-align: center;
       margin-bottom: 22px;
-      padding: 10px;
+      padding: 12px 10px;
     }
     .brand-title {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 10px;
-      line-height: 1.25;
+      margin: 0 auto 12px;
+      line-height: 1.15;
     }
     .brand-main,
     .brand-sub {
       font-family: "Great Vibes", "Alex Brush", cursive;
-      font-size: 2.2rem;
-      font-weight: 400;
-      letter-spacing: 1.5px;
-      background: linear-gradient(135deg, #fef08a 0%, #facc15 35%, #eab308 65%, #ca8a04 100%);
+      font-size: clamp(2.5rem, 6.2vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      color: #facc15;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 2.2px #e2e8f0;
+      text-shadow:
+        0 0 1px #cbd5e1,
+        0 3px 0 #854d0e,
+        0 8px 20px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+      position: relative;
+    }
+    .brand-main::after,
+    .brand-sub::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fef9c3 0%, #facc15 48%, #ca8a04 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      -webkit-text-stroke: 0.9px #e2e8f0;
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
+      -webkit-text-stroke: 0;
+      pointer-events: none;
     }
     .brand-sub {
-      margin-top: 2px;
+      margin-top: 4px;
       text-align: center;
     }
 
@@ -160,8 +174,8 @@
   <div class="container">
     <div class="brand-header">
       <h1 class="brand-title">
-        <span class="brand-main">Shri Swami Samarth</span>
-        <span class="brand-sub">Developers</span>
+        <span class="brand-main" data-text="Shri Swami Samarth">Shri Swami Samarth</span>
+        <span class="brand-sub" data-text="Developers">Developers</span>
       </h1>
       <div class="layout-subtitle">प्लॉट लेआउट SHIKRAPUR</div>
       <p class="sub">प्लॉटवर क्लिक करून तपशील पहा किंवा बुकिंग फॉर्म भरा.</p>
