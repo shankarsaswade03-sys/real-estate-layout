@@ -29,40 +29,48 @@
     }
     .container { max-width: 1180px; margin: 0 auto; }
 
+    /* ===== नवीन Header + Hero Banner ===== */
     .brand-header {
       text-align: center;
-      margin-bottom: 22px;
-      padding: 10px;
+      margin: 0 auto 22px;
+      padding: 0;
+      max-width: 960px;
     }
-    .brand-title {
-      display: flex;
-      flex-direction: column;
+    .hero-banner-card {
+      background: linear-gradient(180deg, #0b1628 0%, #101f36 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(212, 175, 55, 0.12);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 0 auto;
+    }
+    .hero-badge-row {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      line-height: 1.25;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #facc15;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
     }
-    .brand-main,
-    .brand-sub {
-      font-family: "Great Vibes", "Alex Brush", cursive;
-      font-size: 2.2rem;
-      font-weight: 400;
-      letter-spacing: 1.5px;
-      background: linear-gradient(135deg, #fef08a 0%, #facc15 35%, #eab308 65%, #ca8a04 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 0.9px #e2e8f0;
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
-    }
-    .brand-sub {
-      margin-top: 2px;
-      text-align: center;
-    }
-
-    .layout-subtitle { color: var(--accent); margin: 6px 0 8px; font-size: 1.15rem; font-weight: 700; }
+    .layout-subtitle { color: var(--accent); margin: 4px 0 6px; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
     .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    /* =================================== */
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -170,18 +178,24 @@
     .field label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 4px; }
     .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
     .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
+
+    @media (max-width: 600px) {
+      .hero-banner-card { padding: 6px; border-radius: 14px; }
+      .hero-banner-img { max-height: 185px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="brand-header">
-      <h1 class="brand-title">
-        <span class="brand-main">Shri Swami Samarth</span>
-        <span class="brand-sub">Developers</span>
-      </h1>
+    <!-- नवीन Header + Hero Banner -->
+    <header class="brand-header">
+      <div class="hero-banner-card">
+        <img src="./banner.jpg" alt="Shri Swami Samarth Developers" class="hero-banner-img" />
+      </div>
+      <div class="hero-badge-row">SHIKRAPUR • LIVE PLOT STATUS</div>
       <div class="layout-subtitle">प्लॉट लेआउट SHIKRAPUR</div>
       <p class="sub">प्लॉटवर क्लिक करून तपशील पहा किंवा बुकिंग फॉर्म भरा.</p>
-    </div>
+    </header>
 
     <div id="noticeBox" class="notice"></div>
 
