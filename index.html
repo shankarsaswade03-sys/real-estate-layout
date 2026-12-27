@@ -29,7 +29,7 @@
     }
     .container { max-width: 1180px; margin: 0 auto; }
 
-    /* ===== नवीन Header + Hero Banner ===== */
+    /* ===== Header + Hero Banner ===== */
     .brand-header {
       text-align: center;
       margin: 0 auto 22px;
@@ -37,21 +37,52 @@
       max-width: 960px;
     }
     .hero-banner-card {
-      background: linear-gradient(180deg, #0b1628 0%, #101f36 100%);
+      position: relative;
+      background: radial-gradient(circle at top, #1b2f4d 0%, #0b1628 70%);
       border: 1.5px solid rgba(212, 175, 55, 0.55);
       border-radius: 18px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(212, 175, 55, 0.12);
       overflow: hidden;
       margin-bottom: 14px;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .hero-banner-img {
       display: block;
       width: 100%;
-      max-height: 220px;
+      max-height: 230px;
       object-fit: contain;
       border-radius: 12px;
       margin: 0 auto;
+    }
+    .hero-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 10px;
+      width: 100%;
+    }
+    .hero-fallback.show { display: flex; }
+    .hero-fallback-title {
+      font-family: "Great Vibes", "Alex Brush", cursive;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 45%, #ca8a04 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-fallback-sub {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      font-weight: 700;
     }
     .hero-badge-row {
       display: inline-flex;
@@ -69,7 +100,6 @@
     }
     .layout-subtitle { color: var(--accent); margin: 4px 0 6px; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
     .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
-    /* =================================== */
 
     .toolbar {
       display: flex;
@@ -180,17 +210,25 @@
     .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
 
     @media (max-width: 600px) {
-      .hero-banner-card { padding: 6px; border-radius: 14px; }
-      .hero-banner-img { max-height: 185px; }
+      .hero-banner-card { padding: 8px; border-radius: 14px; }
+      .hero-banner-img { max-height: 195px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- नवीन Header + Hero Banner -->
     <header class="brand-header">
       <div class="hero-banner-card">
-        <img src="./banner.jpg" alt="Shri Swami Samarth Developers" class="hero-banner-img" />
+        <img
+          id="heroBannerImg"
+          src="./banner.jpg"
+          alt="Shri Swami Samarth Developers"
+          class="hero-banner-img"
+        />
+        <div id="heroFallback" class="hero-fallback">
+          <div class="hero-fallback-title">Shri Swami Samarth</div>
+          <div class="hero-fallback-sub">Developers • Building Better Tomorrows</div>
+        </div>
       </div>
       <div class="hero-badge-row">SHIKRAPUR • LIVE PLOT STATUS</div>
       <div class="layout-subtitle">प्लॉट लेआउट SHIKRAPUR</div>
@@ -265,6 +303,35 @@
   </div>
 
   <script>
+    // Banner image fallback (जोपर्यंत repo मध्ये banner.jpg/png/jpeg नसेल तोपर्यंत सुंदर fallback दिसेल)
+    (function setupBannerFallback() {
+      const img = document.getElementById("heroBannerImg");
+      const fallback = document.getElementById("heroFallback");
+      const candidates = [
+        "./banner.jpg",
+        "./banner.png",
+        "./banner.jpeg",
+        "./Banner.jpg",
+        "./Banner.png"
+      ];
+      let idx = 0;
+
+      img.addEventListener("error", () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.style.display = "none";
+          fallback.classList.add("show");
+        }
+      });
+
+      img.addEventListener("load", () => {
+        fallback.classList.remove("show");
+        img.style.display = "block";
+      });
+    })();
+
     // १. Sheet1 ची Publish to web (CSV) लिंक:
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnZGDtrFH5B6zbH7Qzpq36tMDv4MUrlJj9wxgBDRpyiuuHR00Ft-9tbZtCBumPySEaWzrKX1jjbeM_/pub?gid=0&single=true&output=csv";
 
